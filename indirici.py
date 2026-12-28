@@ -48,7 +48,7 @@ def makale_indirildi_mi(aranan_link):
         if id_eslesme:
             makale_id = id_eslesme.group(1)
             sorgu = f"SELECT link FROM {tablo_adi} WHERE link LIKE ? AND islem_durumu = 'Başarılı' LIMIT 1"
-            imlec.execute(sorgu, (f"%{makale_id}%",))
+            imlec.execute(sorgu, (f"%-{makale_id}",))
             sonuc = imlec.fetchone()
             baglanti.close()
             

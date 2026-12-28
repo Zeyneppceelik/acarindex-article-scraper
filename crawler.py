@@ -28,7 +28,7 @@ def dergi_linklerini_topla(tarayici, dergiler_ana_sayfasi):
         
         for eleman in butun_linkler:
             href = eleman.get_attribute("href")
-            # /sayi/ takıntısını dergi ararken de tamamen kaldırdık
+            # Sayı (sayi / issue) sayfaları dergi listesine alınmaz
             if href and "/journals/" in href.lower() and "/sayi/" not in href.lower() and "/issue/" not in href.lower():
                 temiz_href = href.split("?")[0].rstrip("/")
                 if temiz_href not in dergi_linkleri:
@@ -112,7 +112,7 @@ def linkleri_topla(tarayici, baslangic_sayfasi):
                         continue
 
                     # =====================================================================
-                    # ŞAH MAT NOKTASI: URL'nin sonu tire (-) ve ardından gelen en az 3 rakamla
+                    # MAKALE FİLTRESİ: URL'nin sonu tire (-) ve ardından gelen en az 3 rakamla
                     # (Yani tam bir makale ID'si ile) bitmek ZORUNDA!
                     # Örnek Uyumlu: .../egitim-ve-toplum-7254
                     # =====================================================================
