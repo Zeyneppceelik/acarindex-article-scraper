@@ -2,7 +2,7 @@ import os
 import time
 import undetected_chromedriver as uc
 
-from ayarlar import chrome_ayarlarini_al, INDIRME_KLASORU
+from ayarlar import chrome_ayarlarini_al, chrome_ana_surumu, INDIRME_KLASORU
 from crawler import dergi_linklerini_topla, linkleri_topla
 from indirici import makaleleri_indir
 from veritabani import veritabanini_hazirla
@@ -14,7 +14,7 @@ def baslat():
     veritabanini_hazirla()
 
     print("Tarayıcı hazırlanıyor...")
-    tarayici = uc.Chrome(options=chrome_ayarlarini_al(), version_main=150)
+    tarayici = uc.Chrome(options=chrome_ayarlarini_al(), version_main=chrome_ana_surumu())
 
     try:
         

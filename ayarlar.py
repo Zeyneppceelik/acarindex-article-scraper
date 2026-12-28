@@ -10,6 +10,17 @@ INDIRME_KLASORU = os.environ.get(
 os.makedirs(INDIRME_KLASORU, exist_ok=True)
 DB_YOLU = os.path.join(INDIRME_KLASORU, "akademik_kunye.db")
 
+def chrome_ana_surumu():
+    # Kurulu Chrome'un ana sürümünü Windows kayıt defterinden okur.
+    # Bulunamazsa None döner; sürücü sürümünü undetected-chromedriver seçer.
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Google\Chrome\BLBeacon") as anahtar:
+            surum = winreg.QueryValueEx(anahtar, "version")[0]
+        return int(surum.split(".")[0])
+    except Exception:
+        return None
+
 def chrome_ayarlarini_al():
     # undetected-chromedriver için özel ayarlar
     ayarlar = uc.ChromeOptions()
