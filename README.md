@@ -340,7 +340,7 @@ Bir deneme çalıştırmasında iki dergiden (*19 Mayıs Sosyal Bilimler Dergisi
 
 1. Veritabanı dosyası veya tablo yoksa (ilk çalıştırma) kontrol yapılmadan devam edilir.
 2. Adresin sonundaki makale kimliği (`-504973` gibi) düzenli ifadeyle ayrılır.
-3. `link` sütununda bu kimliği içeren ve `islem_durumu = 'Başarılı'` olan bir kayıt aranır.
+3. `link` sütununda bu kimlikle biten ve `islem_durumu = 'Başarılı'` olan bir kayıt aranır.
 4. Kayıt varsa makale `ATLANDI` mesajıyla geçilir; yoksa `WARNING` seviyesinde bir tanı mesajı yazılıp makale işlenir.
 
 Kimlik ayrılamazsa adresin tamamıyla aynı arama yapılır. Yalnızca `Başarılı` kayıtlar dikkate alındığı için `Başarısız` makaleler sonraki çalıştırmada yeniden denenir.

@@ -68,7 +68,7 @@ def linkleri_topla(tarayici, baslangic_sayfasi):
         time.sleep(2)
     except: pass
 
-    # 2. ADIM: URL kovalama! Sağ menüde (Arşivde) yazan yılları/ciltleri gözünle bul
+    # 2. ADIM: Sağ menüdeki (Arşiv) yıl ve cilt bağlantılarını metinlerine göre bul
     butun_linkler = tarayici.find_elements(By.TAG_NAME, "a")
     for eleman in butun_linkler:
         try:
@@ -77,9 +77,9 @@ def linkleri_topla(tarayici, baslangic_sayfasi):
             if href and ("acarindex.com" in href or "acarindeks.com" in href):
                 temiz_href = href.split("?")[0].rstrip("/")
                 
-                # Ekranda yazan kelime çok uzun değilse ve içinde yıl, cilt, arşiv geçiyorsa bu Arşiv linkidir!
+                # Kısa olan ve içinde yıl, cilt veya arşiv geçen metinler arşiv bağlantısı kabul edilir
                 if len(text) > 2 and len(text) < 30 and re.search(r'(20[0-2]\d|19\d{2}|cilt|vol|arşiv|archive)', text, re.IGNORECASE):
-                    # Linkin sonunun gerçek makale ID'si (-1234) GİBİ BİTMEDİĞİNDEN emin ol
+                    # Makale kimliğiyle (-1234) biten bağlantılar arşiv sayılmaz
                     if not re.search(r'-\d{3,}$', temiz_href):
                         if temiz_href not in arsiv_linkleri:
                             arsiv_linkleri.append(temiz_href)
@@ -87,7 +87,7 @@ def linkleri_topla(tarayici, baslangic_sayfasi):
 
     print(f"  -> Sağ Arşiv tarandı. Toplam {len(arsiv_linkleri)} farklı arşiv/yıl sayfası bulundu!")
 
-    # 3. ADIM: Bulunan yılların/arşivlerin içine tek tek gir ve SADECE makaleleri al
+    # 3. ADIM: Bulunan yılların/arşivlerin içine tek tek gir ve yalnızca makaleleri al
     for sira, arsiv_linki in enumerate(arsiv_linkleri, 1):
         if sira > 1: # Ana sayfa zaten açıktı, diğer yıllar için git
             tarayici.get(arsiv_linki)

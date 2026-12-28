@@ -2,8 +2,8 @@ import logging
 import os
 from logging.handlers import RotatingFileHandler
 
-# --- EN TEMİZ ÇÖZÜM: DOSYAYI DİREKT MEVCUT KLASÖRE KAYDET ---
-# os.path.dirname(__file__) komutu, bu dosyanın bulunduğu klasörü (senin acar klasörünü) bulur
+# --- LOG DOSYASI ---
+# Log dosyası proje klasörüne (bu dosyanın bulunduğu klasöre) kaydedilir
 MEVCUT_KLASOR = os.path.dirname(os.path.abspath(__file__))
 LOG_DOSYASI = os.path.join(MEVCUT_KLASOR, "acar_sistem.log")
 
@@ -40,7 +40,7 @@ if logger.hasHandlers():
 logger.addHandler(dosya_isleyici)
 logger.addHandler(konsol_isleyici)
 
-# --- KOLAY KULLANIM FONKSİYONLARI ---
+# --- YARDIMCI FONKSİYONLAR ---
 def log_bilgi(mesaj):
     logger.info(mesaj)
 

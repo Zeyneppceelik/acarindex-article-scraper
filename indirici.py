@@ -18,10 +18,9 @@ def guvenlik_kontrol_et(tarayici):
     except Exception as e:
         pass
 
-# --- ZEKİ HAFIZA (TANI/DIAGNOSTICS MODU) ---
+# --- TEKRAR KONTROLÜ ---
 def makale_indirildi_mi(aranan_link):
     baglanti = None
-    # Veritabanının dosya yolunu tam olarak belirliyoruz (hata payını sıfırlamak için)
     db_yolu = DB_YOLU  # Yol ayarlar.py içinden tek merkezden alınır
     
     try:
@@ -42,7 +41,7 @@ def makale_indirildi_mi(aranan_link):
             
         tablo_adi = tablolar[0][0]
         
-        # Linkin kimliğini (ID) sök
+        # Bağlantının sonundaki makale kimliğini (ID) ayır
         id_eslesme = re.search(r'-(\d{2,})/?$', aranan_link)
         
         if id_eslesme:
@@ -76,7 +75,7 @@ def makale_indirildi_mi(aranan_link):
 def makaleleri_indir(tarayici, linkler):
     for sira, link in enumerate(linkler, 1):
         
-        # --- HAFIZA KONTROLÜ ---
+        # --- TEKRAR KONTROLÜ ---
         if makale_indirildi_mi(link):
             log_bilgi(f"[{sira}/{len(linkler)}] ATLANDI (Zaten İndirilmiş/Veritabanında Var): {link}")
             continue 
