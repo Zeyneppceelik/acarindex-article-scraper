@@ -187,7 +187,7 @@ acarindex-article-scraper/
 
 - Python 3
 - Google Chrome
-- `requirements.txt` içindeki paketler: `selenium`, `undetected-chromedriver`
+- `requirements.txt` içindeki paketler: `selenium`, `undetected-chromedriver`, `setuptools`
 
 ### Adımlar
 
@@ -218,13 +218,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**4. Chrome sürümünü ayarlayın**
+**Chrome sürümü**
 
-`main.py` içinde Chrome'un ana sürümü sabit olarak yazılıdır. Kendi sürümünüzü Chrome'da `chrome://version` adresinden öğrenip bu değeri güncelleyin:
-
-```python
-tarayici = uc.Chrome(options=chrome_ayarlarini_al(), version_main=150)  # 150 → kendi ana sürümünüz
-```
+Kurulu Chrome'un ana sürümü `ayarlar.py` içindeki `chrome_ana_surumu` fonksiyonuyla Windows kayıt defterinden okunur, elle ayar yapmak gerekmez. Sürüm okunamazsa uygun sürücüyü `undetected-chromedriver` seçer.
 
 ## Kullanım
 
@@ -375,7 +371,7 @@ Her makaleden sonra açılan ek sekmeler kapatılıp ana sekmeye dönülür.
 
 Projenin mevcut sürümünde geliştirilmesi gereken bazı noktalar bulunmaktadır:
 
-- **Tarayıcı sürümü:** Chrome sürümü `main.py` içinde sabit olarak tanımlıdır; farklı bir sürümde çalıştırılırken bu değerin güncellenmesi gerekir.
+- **Tarayıcı sürümü:** Chrome sürümü yalnızca Windows'ta otomatik okunur; diğer işletim sistemlerinde sürücü sürümünü `undetected-chromedriver` belirler.
 - **İndirme doğrulaması:** `Başarılı` durumu indirme başlatıldığında atanmakta, dosyanın tamamen indiği ayrıca kontrol edilmemektedir.
 - **Site yapısına bağımlılık:** Seçiciler Acarindex'in mevcut sayfa yapısına göre yazılmıştır; site yapısı değişirse güncellenmeleri gerekir.
 
